@@ -36,6 +36,9 @@
     img {
       width: 600px;
     }
+    .siva {
+  background-color: gray;
+}
   </style>
 </head>
 
@@ -78,8 +81,56 @@
     src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQokvT8nutCD1VBq4-YJZCX3ZDuq0qd6jGvLQii123OMw&s=10"
     alt="Mercedes Benz W211 AMG"
   >
+<p>
+  <button>Zmeniť farbu pozadia</button>
+</p>
+  <p><button id="farba">Zmen farbu</button></p>
 
+<button id="lajk">Like</button>
+<p id="pocitadlo">0</p>
+
+<p>Kolko koni ma E63 AMG W211?</p>
+<input id="pole" type="number">
+<button id="hadat">Hadat</button>
+<p id="odpoved"></p>
 </div>
+  <script>
+const farba = document.querySelector('#farba');
+const telo = document.querySelector('body');
+
+farba.addEventListener('click', () => {
+  telo.classList.toggle('siva');
+});
+
+const lajk = document.querySelector('#lajk');
+const pocitadlo = document.querySelector('#pocitadlo');
+let pocet = 0;
+
+lajk.addEventListener('click', () => {
+  pocet = pocet + 1;
+  pocitadlo.textContent = pocet;
+
+  if (pocet >= 10) {
+    pocitadlo.textContent = pocet + ' Super!';
+  }
+});
+
+const pole = document.querySelector('#pole');
+const hadat = document.querySelector('#hadat');
+const odpoved = document.querySelector('#odpoved');
+
+hadat.addEventListener('click', () => {
+  let cislo = Number(pole.value);
+
+  if (cislo === 514) {
+    odpoved.textContent = 'Spravne';
+  } else if (cislo < 514) {
+    odpoved.textContent = 'Viac';
+  } else {
+    odpoved.textContent = 'Menej';
+  }
+});
+</script>
 
 </body>
 </html>
